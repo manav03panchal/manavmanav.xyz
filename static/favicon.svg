@@ -1,0 +1,9 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <title>Manav Panchal</title>
+  <rect fill="#000000" height="64" width="64" />
+  <rect fill="#ffffff" height="52" width="52" x="6" y="6" />
+  <path
+    d="M16 47V17h6.6l9.4 14.2L41.4 17H48v30h-6.6V29.6L32 43.4 22.6 29.6V47z"
+    fill="#000000"
+  />
+</svg>
