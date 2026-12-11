@@ -1,112 +1,361 @@
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(#fafafa, #111);
-  --fg: light-dark(#222, #ddd);
-  --dim: light-dark(#888, #777);
-  --block: light-dark(#eee, #1c1c1c);
+/* A 90s page: mostly browser defaults, on cream. */
+
+/* --- Fonts --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Iosevka Nerd";
+  src: url("/fonts/iosevka-nerd-regular.woff2") format("woff2");
+  font-display: swap;
 }
 
-* {
-  box-sizing: border-box;
-  font: inherit;
+@font-face {
+  font-family: "Iosevka Nerd";
+  src: url("/fonts/iosevka-nerd-bold.woff2") format("woff2");
+  font-weight: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Iosevka Nerd";
+  src: url("/fonts/iosevka-nerd-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+/* The icon glyphs are large, so they only download on pages that use one. */
+@font-face {
+  font-family: "Iosevka Nerd";
+  src: url("/fonts/iosevka-nerd-icons.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+23FB-23FE, U+2665, U+26A1, U+2B58, U+E000-F8FF, U+F0000-FFFFD;
+}
+
+/* --- Page ---------------------------------------------------------------- */
+
+:root {
+  /* diagrams.js reads these too, so diagrams match the page. */
+  --paper: #fbf6e9;
+  --panel: #f1ead8;
+  --ink: #1a1a1a;
+  --dim: #666;
+  --rule: #c0c0c0;
+  --note: #fff59d;
+  --sans: Arial, Helvetica, sans-serif;
+  --mono: "Iosevka Nerd", ui-monospace, Menlo, Consolas, monospace;
+
+  color-scheme: light;
+  /* Stops phones inflating text when rotated to landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  max-width: 72ch;
+  /* build.mjs sizes images for this 44em column. */
+  max-width: 44em;
   margin: 0 auto;
-  padding: 2rem 1rem 4rem;
-  background: var(--bg);
-  color: var(--fg);
-  font: 15px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  padding: 1em;
+  background: var(--paper);
+  color: var(--ink);
+  /* 100% follows the reader's own browser font size. */
+  font: 100%/1.5 var(--sans);
+  overflow-wrap: break-word;
+}
+
+/* Sticky notes are placed against main. */
+main {
+  position: relative;
+}
+
+a:link {
+  color: #0000c8;
+}
+
+a:visited {
+  color: #551a8b;
+}
+
+a:active {
+  color: #f00;
 }
 
 nav {
-  margin-bottom: 2rem;
+  border-bottom: 2px groove var(--rule);
+}
+
+footer {
+  margin-top: 3em;
+  border-top: 2px groove var(--rule);
   color: var(--dim);
+  font-size: 0.875em;
 }
 
-nav a {
-  margin-right: 1ch;
+/* Padding makes the links big enough to tap. */
+nav a,
+footer a {
+  display: inline-block;
+  padding: 0.5em 0.25em;
 }
 
-a {
-  color: inherit;
+nav a:first-child,
+footer a:first-child {
+  padding-left: 0;
 }
 
+/* --- Text ---------------------------------------------------------------- */
+
+/* More space above a heading than below ties it to the text it introduces. */
 h1,
 h2,
-h3 {
-  margin: 2em 0 1em;
-  font-weight: bold;
+h3,
+h4,
+h5,
+h6 {
+  margin: 1.6em 0 0.5em;
+  line-height: 1.2;
 }
 
 h1 {
-  margin-top: 0;
+  margin-top: 0.8em;
+  font-size: 1.8em;
 }
 
-/* Headings and rules keep their markdown markers. */
-h1::before {
-  content: "# ";
-  color: var(--dim);
+h2 {
+  font-size: 1.4em;
 }
 
-h2::before {
-  content: "## ";
-  color: var(--dim);
+h3 {
+  font-size: 1.15em;
 }
 
-h3::before {
-  content: "### ";
-  color: var(--dim);
+h4,
+h5,
+h6 {
+  font-size: 1em;
 }
 
-strong {
-  font-weight: bold;
-}
-
-em {
+h5 {
   font-style: italic;
 }
 
-ul {
-  padding-left: 2ch;
-  list-style: "- ";
-}
-
-ol {
-  padding-left: 3ch;
-}
-
-blockquote {
-  margin: 1em 0;
-  padding-left: 2ch;
-  border-left: 1px solid var(--dim);
+h6 {
   color: var(--dim);
 }
 
-hr {
-  border: 0;
-  border-top: 1px dashed var(--dim);
+/* Tighter indents so nested lists and quotes keep their width on phones. */
+ul,
+ol {
+  padding-left: 1.5em;
 }
+
+blockquote {
+  margin: 1em 0 1em 1em;
+}
+
+dd {
+  margin-left: 1.5em;
+}
+
+.task-list-item {
+  list-style: none;
+}
+
+/* --- Posts --------------------------------------------------------------- */
+
+/* The date line under a post title, and dates in post lists. */
+.date,
+.posts time {
+  color: var(--dim);
+  font-family: var(--mono);
+}
+
+h1 + .date {
+  margin-top: -0.25em;
+}
+
+.posts {
+  padding: 0;
+  list-style: none;
+}
+
+.posts li {
+  padding: 0.15em 0;
+}
+
+.posts time {
+  margin-right: 1ch;
+}
+
+/* --- Code ---------------------------------------------------------------- */
 
 code,
 pre {
-  background: var(--block);
+  font-family: var(--mono);
 }
 
-code {
-  padding: 0 0.5ch;
+:not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--panel);
 }
 
 pre {
-  padding: 1em 2ch;
-  overflow-x: auto;
+  padding: 0.5em;
+  /* Tight enough for box-drawing characters to join up. */
+  line-height: 1.25;
+  /* Long lines wrap instead of scrolling. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 2px inset var(--rule);
+  background: var(--panel);
 }
 
-pre code {
+/* Syntax highlighting, in the colours of a 90s IDE. */
+.hljs-comment,
+.hljs-quote {
+  color: #006a00;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-tag,
+.hljs-name {
+  color: #00f;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-attr,
+.hljs-attribute {
+  color: #a31515;
+}
+
+.hljs-number,
+.hljs-symbol {
+  color: #800080;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-title {
+  color: #066;
+}
+
+.hljs-meta {
+  color: var(--dim);
+}
+
+.hljs-addition {
+  background: #dfd;
+}
+
+.hljs-deletion {
+  background: #fdd;
+}
+
+/* --- Diagrams ------------------------------------------------------------ */
+
+/* A diagram replaces its source once mermaid has drawn it. */
+pre.mermaid[data-processed] {
   padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
 }
 
-img {
+pre.mermaid svg {
   max-width: 100%;
+  height: auto;
+}
+
+/* --- Sticky notes: [text]{note} in markdown ------------------------------ */
+
+.note {
+  border-bottom: 1px dotted var(--ink);
+  background: #fff3a8;
+  cursor: help;
+}
+
+/* Without anchor positioning, the note sits at the left edge of the column. */
+.note-body {
+  display: none;
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(18em, 100%);
+  margin-top: 0.3em;
+  padding: 0.6em 0.8em;
+  border: 1px solid #d6c65a;
+  background: var(--note);
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 25%);
+  color: var(--ink);
+  font: normal 0.875rem/1.4 var(--sans);
+  text-align: left;
+  transform: rotate(-1deg);
+}
+
+.note:hover .note-body,
+.note:focus .note-body,
+.note:focus-within .note-body {
+  display: block;
+}
+
+/* Where supported, the note hangs under its word and flips at the edge. */
+@supports (position-area: bottom) {
+  .note {
+    anchor-name: --note;
+    anchor-scope: --note;
+  }
+
+  .note-body {
+    left: auto;
+    position-anchor: --note;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-inline;
+  }
+}
+
+/* --- Tables, images, math ------------------------------------------------ */
+
+/* display: block lets a wide table scroll instead of widening the page. */
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 2px 6px;
+  border: 1px solid #808080;
+}
+
+/* Images shrink to fit the column and never stand taller than the screen. */
+img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 90vh;
+}
+
+/* Wide display math scrolls on its own instead of widening the page. */
+.katex-block {
+  padding: 0.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* --- Print --------------------------------------------------------------- */
+
+@media print {
+  body {
+    max-width: none;
+    background: none;
+  }
+
+  nav {
+    display: none;
+  }
 }

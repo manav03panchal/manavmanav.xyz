@@ -1,3 +1,13 @@
+# Search and answer engines are welcome.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Crawlers that collect training data are not.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
@@ -6,3 +16,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://manavmanav.xyz/sitemap.xml

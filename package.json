@@ -4,9 +4,21 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "new": "node new.mjs",
     "dev": "node build.mjs && python3 -m http.server 4321 -d dist"
   },
   "dependencies": {
-    "marked": "^18.4.1"
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-deflist": "^4.0.0",
+    "markdown-it-emoji": "^3.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-sub": "^2.0.0",
+    "markdown-it-sup": "^2.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^12.4.1"
   }
 }

@@ -1,3 +1,5 @@
 # Blog
 
-Nothing here yet.
+Things I've written, newest first.
+
+<!-- posts -->

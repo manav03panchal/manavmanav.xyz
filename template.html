@@ -3,15 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbf6e9" />
     <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{url}}" />
+    <meta property="og:site_name" content="{{author}}" />
+    <meta property="og:type" content="{{type}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:image" content="{{image}}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="{{author}}" href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/style.css" />
+    {{structuredData}}
+    {{scripts}}
   </head>
   <body>
-    <nav><a href="/">~</a> <a href="/blog/">blog</a> <a href="/books/">books</a></nav>
+    <nav><a href="/">Home</a> | <a href="/blog/">Blog</a> | <a href="/books/">Books</a></nav>
     <main>
 {{content}}
     </main>
+    <footer>
+      <a href="/rss.xml">RSS</a> | <a href="mailto:{{email}}">Email</a> |
+      Last updated <time datetime="{{updated}}">{{updated}}</time>
+    </footer>
   </body>
 </html>
